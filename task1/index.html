@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPU 排程｜作業系統實驗室</title>
+<link rel="stylesheet" href="../assets/lab.css">
+<script defer src="../assets/algorithms.js"></script>
+<script defer src="../assets/ui.js"></script><script defer src="lab.js"></script>
+</head><body>
+<header class="topbar"><a class="brand" href="../index.html">OS<span> LAB</span></a><a class="back" href="../index.html">← 返回首頁</a></header>
+<main class="shell"><div class="lab-head"><p class="eyebrow">CPU SCHEDULING</p><h1>CPU 排程</h1><p>觀察程序何時取得 CPU，並比較 FCFS、非搶先 SJF 與 Round Robin。</p></div>
+<div class="layout">
+<div class="stack">
+<section class="panel"><h2>排程設定</h2>
+<form class="form" id="configuration">
+<div class="actions"><button type="button" id="sampleA">範例 A</button><button type="button" id="sampleB">範例 B</button></div>
+<label for="processes">程序資料（每列：名稱, 到達時間, 執行時間）</label>
+<textarea id="processes" spellcheck="false" required></textarea>
+<label>演算法<select id="algorithm"><option>FCFS</option><option value="SJF">SJF（非搶先）</option><option value="RR">RR（Round Robin）</option></select></label>
+<label>RR 時間片（Time Quantum）<input id="quantum" type="number" min="1" max="1000" value="2" required></label>
+<button class="primary" type="submit">執行排程</button>
+</form><p id="error" class="error" role="alert"></p></section>
+<section class="panel"><h2>同一組輸入比較</h2><div class="scroll"><table><thead><tr><th>方法</th><th>平均等待</th><th>平均周轉</th></tr></thead><tbody id="compare"></tbody></table></div></section>
+</div>
+<div class="stack">
+<section class="panel"><h2>Gantt Chart</h2>
+<div id="metrics" class="metric-row"></div>
+<div id="timeline" class="timeline" aria-label="Gantt Chart"></div>
+<div class="actions"><button id="previous">上一步</button><button id="next">下一步</button><button id="play">播放</button></div>
+<label class="note">時間片進度<input type="range" id="step" min="0" value="0"></label>
+<p class="status" id="status" aria-live="polite"></p></section>
+<section class="panel"><h2>各程序統計</h2><div class="scroll"><table><thead><tr><th>程序</th><th>到達</th><th>執行</th><th>完成</th><th>周轉</th><th>等待</th></tr></thead><tbody id="details"></tbody></table></div></section>
+</div></div></main></body></html>
