@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>頁面置換｜作業系統實驗室</title>
+<link rel="stylesheet" href="../assets/lab.css">
+<script defer src="../assets/algorithms.js"></script>
+<script defer src="../assets/ui.js"></script><script defer src="lab.js"></script>
+</head><body>
+<header class="topbar"><a class="brand" href="../index.html">OS<span> LAB</span></a><a class="back" href="../index.html">← 返回首頁</a></header>
+<main class="shell"><div class="lab-head"><p class="eyebrow">PAGE REPLACEMENT</p><h1>頁面置換</h1><p>調整頁框數量，追蹤每次存取後的頁框內容，以及 FIFO 和 LRU 的淘汰理由。</p></div>
+<div class="layout">
+<div class="stack">
+<section class="panel"><h2>存取設定</h2>
+<form class="form" id="configuration">
+<div class="actions"><button type="button" id="sampleA">範例 A</button><button type="button" id="sampleB">範例 B</button></div>
+<label>Reference String<textarea id="sequence" spellcheck="false" required></textarea></label>
+<p>輸入頁碼，以空白、換行或逗號分隔。</p>
+<label>Frame 數量<input type="number" id="capacity" min="1" max="12" required></label>
+<label>演算法<select id="algorithm"><option>FIFO</option><option>LRU</option></select></label>
+<button type="submit" class="primary">模擬頁面置換</button>
+</form><p id="error" class="error" role="alert"></p></section>
+<section class="panel"><h2>同一組輸入比較</h2><div class="scroll"><table><thead><tr><th>方法</th><th>Page Hit</th><th>Page Fault</th></tr></thead><tbody id="compare"></tbody></table></div></section>
+</div>
+<div class="stack">
+<section class="panel"><h2>目前的頁框</h2><div class="metric-row" id="metrics"></div>
+<div class="frames-view" id="frames"></div>
+<div class="actions"><button id="previous">上一步</button><button id="next">下一步</button><button id="play">播放</button></div>
+<label class="note">存取進度<input type="range" id="step" min="0" value="0"></label>
+<p id="status" class="status" aria-live="polite"></p></section>
+<section class="panel"><h2>完整存取紀錄</h2><div class="scroll" id="history"><table><thead><tr><th>步驟</th><th>頁碼</th><th>狀態</th><th>淘汰頁</th><th>頁框內容</th></tr></thead><tbody id="details"></tbody></table></div></section>
+</div></div></main></body></html>
