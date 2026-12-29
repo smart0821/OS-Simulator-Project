@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>程序同步｜作業系統實驗室</title>
+<link rel="stylesheet" href="../assets/lab.css">
+<script defer src="../assets/algorithms.js"></script>
+<script defer src="../assets/ui.js"></script><script defer src="lab.js"></script>
+</head><body>
+<header class="topbar"><a class="brand" href="../index.html">OS<span> LAB</span></a><a class="back" href="../index.html">← 返回首頁</a></header>
+<main class="shell"><div class="lab-head"><p class="eyebrow">PROCESS SYNCHRONIZATION</p><h1>程序同步</h1><p>兩個執行緒各將同一個 counter 加一。每次按鈕只執行所選執行緒的下一條指令。</p></div>
+<div class="layout">
+<div class="stack">
+<section class="panel"><h2>實驗設定</h2>
+<div class="form">
+<label>模式<select id="mode"><option value="free">無鎖</option><option value="mutex">Mutex</option></select></label>
+<div class="actions"><button class="primary" id="demo">逐步重播交錯案例</button><button id="reset">重設</button></div>
+</div><p class="note">重播會交替嘗試執行 T1、T2。可隨時暫停，再手動選擇下一步。</p>
+</section>
+<section class="panel"><h2>指令</h2><p>LOAD 讀取 counter 到暫存值，ADD 把暫存值加一，STORE 寫回 counter。</p><p>Mutex 在 LOAD 前取得鎖，直到 STORE 後才交給等待中的執行緒。</p></section>
+</div>
+<div class="stack">
+<section class="panel"><h2>共享狀態</h2><div class="metric-row" id="metrics"></div>
+<div class="threads">
+<div class="thread" id="card0"><h3>Thread 1</h3><p id="register0"></p><button id="thread0"></button></div>
+<div class="thread" id="card1"><h3>Thread 2</h3><p id="register1"></p><button id="thread1"></button></div>
+</div><p id="outcome" class="status" aria-live="polite"></p></section>
+<section class="panel"><h2>執行紀錄</h2><ol class="log" id="log"></ol></section>
+</div></div></main></body></html>
