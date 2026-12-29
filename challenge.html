@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>預測挑戰｜作業系統實驗室</title>
+<link rel="stylesheet" href="assets/lab.css">
+<script defer src="assets/algorithms.js"></script>
+<script defer src="assets/ui.js"></script>
+<script defer src="challenge.js"></script>
+<style>
+  .challenge-options { display:grid; gap:8px; margin:12px 0; padding:0; border:0; }
+  .challenge-options label { display:flex; gap:10px; align-items:center; padding:8px 12px; border-radius:8px; background:var(--panel-alt); cursor:pointer; }
+  .challenge-options input { accent-color:var(--accent); }
+  .challenge-options label:has(input:checked) { outline:1px solid var(--accent); }
+  .challenge-options label:has(input:disabled) { cursor:default; }
+  .trace-step { padding:9px 8px; border-bottom:1px solid var(--line); white-space:normal; }
+  .trace-step.active { border-left:3px solid var(--accent); background:#2d3927; }
+  .question { color:var(--ink); margin:12px 0 0; }
+</style>
+</head><body>
+<header class="topbar"><a class="brand" href="index.html">OS<span> LAB</span></a><a class="back" href="index.html">← 返回首頁</a></header>
+<main class="shell"><div class="lab-head"><p class="eyebrow">PREDICTION CHALLENGE</p><h1>預測挑戰</h1><p>先選答案，再用模擬紀錄驗證。六個情境涵蓋排程、同步與頁面置換。</p></div>
+<div class="layout">
+  <div class="stack">
+    <section class="panel"><h2 id="round-title">進度</h2><div id="score" class="metric-row" aria-labelledby="round-title"></div><button id="restart">重新開始</button></section>
+    <section class="panel"><h2>想改參數再試？</h2><nav class="stack" aria-label="開啟原模擬器">
+      <a href="task1/index.html">CPU 排程 ↗</a>
+      <a href="task2/index.html">程序同步 ↗</a>
+      <a href="task3/index.html">頁面置換 ↗</a>
+    </nav></section>
+  </div>
+  <div class="stack">
+    <section class="panel" aria-labelledby="case-title">
+      <h2 id="case-title" tabindex="-1"></h2><p id="scenario"></p>
+      <form id="prediction"><p class="question" id="prompt"></p><fieldset class="challenge-options" id="options" aria-labelledby="prompt"></fieldset>
+        <div class="actions">
+          <button class="primary" id="check" type="submit">確認預測</button>
+          <button id="advance" type="button" hidden>下一題 →</button>
+        </div>
+      </form>
+      <p class="status" id="feedback" aria-live="polite"></p>
+    </section>
+    <section class="panel" id="inspection" hidden>
+      <h2>執行紀錄</h2>
+      <div class="actions"><button id="previous">上一步</button><button id="next">下一步</button><button id="play">播放</button></div>
+      <label class="note">模擬進度<input type="range" id="step" min="0" value="0"></label>
+      <p class="status" id="focus-step" aria-live="polite"></p>
+      <ol id="trace" class="log"></ol>
+    </section>
+  </div>
+</div></main></body></html>
